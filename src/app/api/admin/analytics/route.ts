@@ -2,7 +2,7 @@ import { easternYear, isOver, dayOf } from "@/lib/format-event-date";
 import { NextRequest, NextResponse } from "next/server";
 import { createServiceClient } from "@/lib/supabase/server";
 import { apiRequireMember } from "@/lib/admin/auth";
-import type { ResponseRow } from "@/lib/surveys/analytics";
+import { countedResponses, type ResponseRow } from "@/lib/surveys/analytics";
 import {
   computeImpact,
   computeOutcomes,
@@ -65,7 +65,11 @@ export async function GET(request: NextRequest) {
   const { data: responsesRaw } = eventIds.length
     ? await supabase.from("survey_responses").select(RESPONSE_COLUMNS).in("event_id", eventIds)
     : { data: [] };
-  const responses = (responsesRaw || []) as unknown as ResponseRow[];
+  // Answers from people who withdrew or were turned away are not counted.
+  const responses = countedResponses(
+    (responsesRaw || []) as unknown as ResponseRow[],
+    allRegs,
+  );
 
   // Mentors are volunteers, not participants. Excluding them from every outcome keeps a
   // twenty-year hunter's flat delta from masking a beginner's real gain.

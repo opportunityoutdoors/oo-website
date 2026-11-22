@@ -81,3 +81,8 @@ verifying.
 - 2026-11-10. Redeem steps for perk codes are entered in Sanity beside the codes, one step per line, with {code} for the mentee's code, and mirrored to `events.perk_code_info`.
 - 2026-11-10. The separate private Sanity document is reverted. Camp locations, the packet note and perk codes are back on the event, publicly readable on the free plan, because one place to edit a camp matters more to John for now. He will look at a paid plan with a private dataset.
 - 2026-11-10. The welcome packet puts the camp note first and the facts in two compact boxes, Camp Details and Your Perks, because John's note is long and points readers below it.
+- 2026-11-22. Refunds for someone who paid and cannot come are admins only (John and Evan Trebilcock), from a Refund button on the camp page. Editors cannot see or call it. Money leaving the account needs the narrower role.
+- 2026-11-22. The withdrawal refund suggests the screening rule, paid less the Stripe fee and the $5 check, but the admin can change the amount up to what Stripe still holds. One refund per registration, enforced by a Stripe idempotency key and a paid-only row guard.
+- 2026-11-22. Survey answers from registrations marked withdrawn or denied are left out of the impact numbers. Answers whose registration cannot be found are kept, so a data bug shows instead of hiding.
+- 2026-11-22. The refund form drops the typed name and makes the note optional, at John's request. Admin-only access plus one confirm click that names the person and amount is enough for two admins.
+- 2026-11-22. `next.config.ts` reads `allowedDevOrigins` from `DEV_ORIGINS` in `.env.local`, so John can open the dev server over Tailscale. Production ignores it.

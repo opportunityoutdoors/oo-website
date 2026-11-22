@@ -8,9 +8,8 @@ export async function GET(
 ) {
   // Admin surface: reject anyone without an admin_users row. Middleware only matches
   // /admin/:path*, so it never protected these API routes.
-  const { error: authError } = await apiRequireMember();
+  const { member, error: authError } = await apiRequireMember();
   if (authError) return authError;
-
 
   const { id } = await params;
   const supabase = createServiceClient();
@@ -62,5 +61,7 @@ export async function GET(
   return NextResponse.json({
     ...event,
     registrations: registrations || [],
+    // Only admins see the Refund button. The refund route checks again, so this only hides it.
+    viewer_role: member.role,
   });
 }

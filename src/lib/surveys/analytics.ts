@@ -33,6 +33,24 @@ export const SCALE_SHORT_LABELS: Record<ScaleKey, string> = {
   conservationInvolvement: "Conservation involvement",
 };
 
+/**
+ * Survey answers from people who are off the camp, left out of every number.
+ *
+ * Added 2026-11-22. Someone who answered the pre-survey and then withdrew or was turned away
+ * still had their answers in the pre means and the interest counts. Answers whose
+ * registration is not in `regs` are kept, because dropping data we cannot place would hide
+ * a bug instead of showing it.
+ */
+const NOT_COUNTED = new Set(["withdrawn", "denied"]);
+
+export function countedResponses<T extends { registration_id: string }>(
+  rows: T[],
+  regs: { id: string; status: string }[],
+): T[] {
+  const out = new Set(regs.filter((r) => NOT_COUNTED.has(r.status)).map((r) => r.id));
+  return rows.filter((r) => !out.has(r.registration_id));
+}
+
 export type ResponseRow = {
   registration_id: string;
   contact_id: string;

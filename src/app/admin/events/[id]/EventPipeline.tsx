@@ -9,6 +9,7 @@ import ReadinessPanel from "./ReadinessPanel";
 import PerkCodesPanel from "./PerkCodesPanel";
 import CampBoard from "./CampBoard";
 import ExitDialog from "./ExitDialog";
+import RefundDialog from "./RefundDialog";
 import BoardPanel from "./BoardPanel";
 import { emailUnconfirmed, position, nameOf, shirtTally, POSITIONS, type Position } from "@/lib/camp-pipeline";
 import { formatEventDateRange, formatEastern, isOver } from "@/lib/format-event-date";
@@ -29,6 +30,8 @@ interface Registration {
   mentor_id: string | null;
   guardian_registration_id: string | null;
   exit_reason: string | null;
+  stripe_payment_id: string | null;
+  payment_amount: number | string | null;
   contacts: {
     id: string;
     email: string;
@@ -68,6 +71,8 @@ interface EventDetail {
   spots_remaining: number | null;
   meeting_slots: MeetingSlot[];
   registrations: Registration[];
+  /** The signed-in member. Only "admin" sees Refund. */
+  viewer_role?: "admin" | "editor";
 }
 
 // The status tabs are gone. Waitlist, approved, denied and registered were all filters on
@@ -110,6 +115,9 @@ export default function EventPipeline({ eventId }: { eventId: string }) {
 
   // A bulk exit, waiting on a reason. Same dialog the board uses.
   const [bulkExit, setBulkExit] = useState<"turned_away" | "dropped_out" | null>(null);
+
+  // The registration being refunded, if any. Admins only.
+  const [refunding, setRefunding] = useState<string | null>(null);
 
   /**
    * Moves everyone selected out of the pipeline, with a reason.
@@ -808,6 +816,21 @@ export default function EventPipeline({ eventId }: { eventId: string }) {
                                 Register
                               </button>
                             )}
+                            {/* Admins only. A paid registration with a Stripe payment that has
+                                not been marked attended. The route checks all of it again. */}
+                            {event.viewer_role === "admin" &&
+                              reg.payment_status === "paid" &&
+                              reg.stripe_payment_id &&
+                              reg.status !== "attended" &&
+                              reg.status !== "withdrawn" && (
+                                <button
+                                  onClick={() => setRefunding(reg.id)}
+                                  className="rounded bg-[#b00]/10 px-2 py-1 text-[10px] font-semibold text-[#b00] transition-colors hover:bg-[#b00]/20"
+                                  title="Refund and mark as dropped out"
+                                >
+                                  Refund
+                                </button>
+                              )}
                             {/* Remove is gone. Somebody who is not coming has a reason, and
                                 the reason is the thing worth keeping: deleting the row threw
                                 away that they were ever here. Select them and use Turn Away
@@ -839,6 +862,17 @@ export default function EventPipeline({ eventId }: { eventId: string }) {
           to={bulkExit}
           onCancel={() => setBulkExit(null)}
           onConfirm={(reason) => bulkMoveOut(bulkExit, reason)}
+        />
+      )}
+
+      {refunding && (
+        <RefundDialog
+          registrationId={refunding}
+          onCancel={() => setRefunding(null)}
+          onDone={async () => {
+            setRefunding(null);
+            await fetchEvent();
+          }}
         />
       )}
 

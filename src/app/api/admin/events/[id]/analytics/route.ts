@@ -6,6 +6,7 @@ import {
   computeInterestShift,
   computePostExtras,
   computeScaleStats,
+  countedResponses,
   type ResponseRow,
 } from "@/lib/surveys/analytics";
 
@@ -57,7 +58,8 @@ export async function GET(
     )
     .eq("event_id", id);
 
-  const rows = (responses || []) as unknown as ResponseRow[];
+  // Answers from people who withdrew or were turned away are not counted.
+  const rows = countedResponses((responses || []) as unknown as ResponseRow[], regs);
   const participantRows = rows.filter(
     (r) => !mentorRegistrationIds.has(r.registration_id)
   );

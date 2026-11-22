@@ -1,10 +1,13 @@
 # Status
 
-**Last worked on:** 2026-11-20. No code changes since 2026-11-10.
+**Last worked on:** 2026-11-22. Withdrawal refund pushed.
 **Status:** Active
 
 ## Done recently
 
+- 2026-11-22, pushed: a Refund button on the camp page, admins only. Refunds in Stripe,
+  marks the row refunded, moves it to Dropped out, logs it. Withdrawn people's survey
+  answers stop counting. John tested it in Stripe test mode.
 - 2026-11-10: Deer Camp welcome packets sent to all 13, delivered. Each of the 8 mentees got
   a different OnX code with redeem steps. Board mentors got their mentee lists.
 - 2026-11-10, pushed: a Welcome Packet Note field in Sanity, and mentors must give a phone.
@@ -21,11 +24,8 @@
 
 ## In progress
 
-Resume point 2026-11-20, Deer Camp day 1. Nothing open in code. Stopped at an Apple Notes
-checklist (5 mentors, 9 mentees, shirt sizes) shown as a preview, waiting for John's OK to
-create it. Found: Wael Saleh registered Nov 20 (paid, cleared, matched to Evan) with no
-welcome packet, and all 8 OnX codes are used. Next: on John's word, add a 9th code in
-Sanity, then send his packet. A late invite needs only a drag back to Invited.
+A Deer Camp registrant paid and cannot come. Next: John or Evan refunds them with the
+Refund button in the camp table. Wael Saleh still has no welcome packet or OnX code.
 
 ## Next up
 

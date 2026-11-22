@@ -281,6 +281,16 @@ Sources this was assembled from, which stay as the detailed reference:
       John: the same packet with no mentor or mentee section, and the mentor perks. Proven by
       rendering it: no match section, location and perks present, while a mentor's packet
       still lists the mentees.
+- [x] Refund someone who paid and cannot come, from the camp page. Done 2026-11-22, asked
+      for by John. Admins only (John and Evan Trebilcock): a Refund button in the table's
+      Actions column. One step refunds in Stripe, marks the row refunded, moves it to Dropped
+      out with a reason, logs both, and takes a linked minor with it. Checks: the amount Stripe
+      still holds, a required note, the typed name, and one refund per registration. Survey
+      answers from withdrawn or turned-away people no longer count in the impact numbers.
+      Proven on the fixture in Stripe test mode: $96.65 of $105 refunded, a second try refused.
+- [x] Refund form simplified. Done 2026-11-22, asked for by John after his own test: the
+      note is optional and the typed name is gone. One confirm click names the person and the
+      amount. Proven on the fixture: Bo Mentor refunded $96.65 with no note.
 
 ## Phase 7 — Email platform on Resend
 
