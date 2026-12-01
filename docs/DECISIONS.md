@@ -87,3 +87,4 @@ verifying.
 - 2026-11-22. The refund form drops the typed name and makes the note optional, at John's request. Admin-only access plus one confirm click that names the person and amount is enough for two admins.
 - 2026-11-22. `next.config.ts` reads `allowedDevOrigins` from `DEV_ORIGINS` in `.env.local`, so John can open the dev server over Tailscale. Production ignores it.
 - 2026-12-01. Donations record the campaign from a `?campaign=` slug on the donate link (lowercase, 40 characters max, else "website"). Monthly gifts keep it on every renewal through the subscription metadata. First use: giving-tuesday-2026.
+- 2026-12-01. Marketing blasts are one-off scripts in `scripts/` that render a React Email template and create, then send, a Resend Broadcast to the General segment, after a test to John. `scripts/resend-list-gap.mjs` checks the list against Supabase first.

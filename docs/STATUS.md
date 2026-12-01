@@ -1,10 +1,13 @@
 # Status
 
-**Last worked on:** 2026-11-22. Withdrawal refund pushed.
+**Last worked on:** 2026-12-01. Giving Tuesday email sent.
 **Status:** Active
 
 ## Done recently
 
+- 2026-12-01: Giving Tuesday appeal sent to the General list, 576 subscribed, $1,000 goal,
+  signed by Evan, with a P.S. asking for mentors. Gifts through its link record the campaign
+  `giving-tuesday-2026`. Script: `scripts/giving-tuesday-2026.tsx`.
 - 2026-11-22, pushed: a Refund button on the camp page, admins only. Refunds in Stripe,
   marks the row refunded, moves it to Dropped out, logs it. Withdrawn people's survey
   answers stop counting. John tested it in Stripe test mode.
@@ -17,10 +20,6 @@
   7 first on Oct 30, 5 final on Nov 4.
 - 2026-10-29, pushed: automatic registration reminders with "I Can't Make It". First Deer
   Camp send Oct 30, final Nov 4. All day logic in Eastern. Migration 042 applied.
-- 2026-10-26, pushed: Ready means signed, paid, and cleared. Board members get a welcome
-  packet, Staff with no match section. Background check emails link through our own domain.
-- 2026-10-26, pushed: the register page shows Deer Camp as Nov 20 to 22, not Nov 19. All
-  timestamps show in Eastern time.
 
 ## In progress
 
