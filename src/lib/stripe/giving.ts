@@ -174,3 +174,15 @@ export function formatCents(cents: number): string {
     maximumFractionDigits: 2,
   });
 }
+
+/**
+ * Which campaign a gift came from, as recorded on the donation row.
+ *
+ * Added 2026-12-01 for the Giving Tuesday email. The email links to
+ * /donate?campaign=giving-tuesday-2026, and the label rides through Checkout metadata to
+ * the webhook. Anything that is not a short lowercase slug falls back to "website", so a
+ * hand-edited link cannot write arbitrary text into the donations table.
+ */
+export function campaignSource(raw: unknown): string {
+  return typeof raw === "string" && /^[a-z0-9][a-z0-9-]{0,39}$/.test(raw) ? raw : "website";
+}

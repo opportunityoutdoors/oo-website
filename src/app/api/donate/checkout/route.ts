@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getStripe } from "@/lib/stripe/client";
 import {
+  campaignSource,
   grossUpForFees,
   validateAmountCents,
   type Frequency,
@@ -57,6 +58,9 @@ export async function POST(req: NextRequest) {
     req.nextUrl.origin;
 
   const productName = frequency === "monthly" ? "Monthly Donation" : "Donation";
+
+  // Recorded as the donation's campaign by the webhook. "website" unless a link named one.
+  const source = campaignSource(body.campaign);
 
   try {
     const stripe = getStripe();
@@ -137,7 +141,7 @@ export async function POST(req: NextRequest) {
         // Read back by the webhook to record how the gift was paid, which is what tells you
         // later whether the fee top-up was computed at the right rate.
         pay_method: payMethod,
-        source: "website",
+        source,
       },
 
       // Subscriptions copy metadata from the session onto the subscription, but NOT onto
@@ -150,7 +154,7 @@ export async function POST(req: NextRequest) {
                 kind: "donation",
                 gift_cents: String(giftCents),
                 fee_covered_cents: String(chargeCents - giftCents),
-                source: "website",
+                source,
               },
             },
           }

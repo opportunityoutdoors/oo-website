@@ -86,3 +86,4 @@ verifying.
 - 2026-11-22. Survey answers from registrations marked withdrawn or denied are left out of the impact numbers. Answers whose registration cannot be found are kept, so a data bug shows instead of hiding.
 - 2026-11-22. The refund form drops the typed name and makes the note optional, at John's request. Admin-only access plus one confirm click that names the person and amount is enough for two admins.
 - 2026-11-22. `next.config.ts` reads `allowedDevOrigins` from `DEV_ORIGINS` in `.env.local`, so John can open the dev server over Tailscale. Production ignores it.
+- 2026-12-01. Donations record the campaign from a `?campaign=` slug on the donate link (lowercase, 40 characters max, else "website"). Monthly gifts keep it on every renewal through the subscription metadata. First use: giving-tuesday-2026.

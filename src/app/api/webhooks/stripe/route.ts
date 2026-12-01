@@ -385,9 +385,13 @@ async function handleInvoicePaid(invoice: Stripe.Invoice) {
   // back from there. Fetched through our own pinned SDK version rather than trusting the
   // shape of the webhook payload, which renders at whatever version the endpoint is set to.
   let feeCents = 0;
+  // The campaign the first gift came from, for example the Giving Tuesday email. Every
+  // renewal keeps it, because it is on the subscription. Added 2026-12-01.
+  let campaign = "website";
   try {
     const sub = await getStripe().subscriptions.retrieve(subscriptionId);
     feeCents = Number(sub.metadata?.fee_covered_cents ?? 0);
+    campaign = sub.metadata?.source || "website";
   } catch (err) {
     // Not fatal. A missing fee split makes the receipt slightly less informative; failing
     // the whole webhook over it would lose the donation record entirely.
@@ -404,7 +408,7 @@ async function handleInvoicePaid(invoice: Stripe.Invoice) {
     checkoutSessionId: null,
     subscriptionId,
     customerId: idOf(invoice.customer),
-    campaign: "website",
+    campaign,
   });
 }
 

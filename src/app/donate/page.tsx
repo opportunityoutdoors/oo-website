@@ -46,11 +46,12 @@ const otherWays = [
 export default async function DonatePage({
   searchParams,
 }: {
-  // Next 16 hands searchParams over as a Promise. Used only to detect a return trip from
-  // an abandoned Stripe Checkout so the page can say plainly that nothing was charged.
-  searchParams: Promise<{ canceled?: string }>;
+  // Next 16 hands searchParams over as a Promise. `canceled` detects a return trip from an
+  // abandoned Stripe Checkout so the page can say plainly that nothing was charged.
+  // `campaign` labels the gift, for example from the Giving Tuesday email.
+  searchParams: Promise<{ canceled?: string; campaign?: string }>;
 }) {
-  const { canceled } = await searchParams;
+  const { canceled, campaign } = await searchParams;
 
   return (
     <>
@@ -79,7 +80,7 @@ export default async function DonatePage({
               payment code ahead of the keys is normal; showing a donor a Donate button that
               500s is not, and it is strictly worse than the honest fallback below. */}
           {isStripeConfigured() ? (
-            <DonateForm canceled={canceled === "1"} />
+            <DonateForm canceled={canceled === "1"} campaign={campaign} />
           ) : (
             <div className="rounded-lg border border-gold/30 bg-gold/5 px-6 py-5 text-center">
               <p className="text-sm leading-relaxed text-near-black/70">

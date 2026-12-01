@@ -64,7 +64,7 @@ const MONTHLY_TIERS: Tier[] = [
   },
 ];
 
-export default function DonateForm({ canceled }: { canceled?: boolean }) {
+export default function DonateForm({ canceled, campaign }: { canceled?: boolean; campaign?: string }) {
   const [frequency, setFrequency] = useState<Frequency>("once");
   const [payMethod, setPayMethod] = useState<PayMethod>("card");
   const [selectedCents, setSelectedCents] = useState<number | null>(10000);
@@ -122,6 +122,7 @@ export default function DonateForm({ canceled }: { canceled?: boolean }) {
           frequency,
           coverFees,
           payMethod: effectiveMethod,
+          campaign,
         }),
       });
 

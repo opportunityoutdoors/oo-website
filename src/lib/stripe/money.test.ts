@@ -6,6 +6,7 @@ import {
   bankSavingCents,
   worthSuggestingBank,
   validateAmountCents,
+  campaignSource,
   formatCents,
   FEE_PERCENT,
   FEE_FIXED_CENTS,
@@ -214,5 +215,17 @@ describe("formatCents", () => {
 
   it("groups thousands", () => {
     expect(formatCents(2_000_000)).toBe("$20,000");
+  });
+});
+
+describe("campaignSource", () => {
+  it("keeps a short lowercase slug from the link", () => {
+    expect(campaignSource("giving-tuesday-2026")).toBe("giving-tuesday-2026");
+  });
+
+  it("falls back to website for anything else", () => {
+    for (const raw of [undefined, null, "", "Giving Tuesday", "<script>", "a".repeat(41), 7]) {
+      expect(campaignSource(raw)).toBe("website");
+    }
   });
 });
